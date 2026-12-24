@@ -25,6 +25,10 @@ a {
   color: $gray-600;
   .resume-section {
     scroll-margin-top: $collapsed-nav-height;
+    p {
+      // Break a long web address instead of widening the page on a phone
+      overflow-wrap: anywhere;
+    }
   }
 }
 @media (min-width: 992px) {
