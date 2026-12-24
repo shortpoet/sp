@@ -73,8 +73,9 @@ Check `/resume` and `/pdf`, then open `/print` and choose **Save as PDF** in the
 ## Publishing
 
 1. Merge into `develop` to deploy the development site.
-2. Open a pull request from `uat` into `main` to plan UAT. Merging it deploys UAT.
-3. Publish a GitHub release on `main` to deploy production.
+2. Merge `develop` into `uat`. This step deploys nothing.
+3. Open a pull request from `uat` into `main` to plan UAT. Merging it deploys UAT.
+4. Publish a GitHub release on `main` to deploy production.
 
 For both UAT and production, open **Actions** and approve the **Base** and **App** runs separately. Each saved plan expires after five days.
 

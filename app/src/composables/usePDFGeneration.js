@@ -24,7 +24,7 @@ export function usePDFGeneration() {
   const openPDFPrint = () => {
     const filename = generateTimestampedFilename();
     const encodedFilename = encodeURIComponent(filename);
-    window.open(`/print?print=true&title=${encodedFilename}`, '_blank');
+    window.open(`/print/?print=true&title=${encodedFilename}`, '_blank');
   };
 
   return {
