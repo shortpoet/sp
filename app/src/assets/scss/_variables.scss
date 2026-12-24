@@ -43,6 +43,8 @@ $dark:          $gray-800 !default;
 // Start Page Variables
 
 $sidebar-base-width: 17rem;
+// Height of the fixed bar that replaces the sidebar below 992px
+$collapsed-nav-height: 56px;
 
 // Start Nav Variables
 $start-highlight: #824027;
