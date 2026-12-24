@@ -68,16 +68,16 @@ Edit `hardResume` in [app/src/assets/resume.js](app/src/assets/resume.js). The t
 
 Use `\\n\\r` in the source to separate objective paragraphs and job bullets. When changing the objective, update the page descriptions in `app/index.html` and `app/src/App.vue` too. Match each skill's `type` to a `skill` in `app/src/assets/icons/icons.js`. Replace `app/src/assets/github_profile_pic.jpg` to change the photo.
 
-Check `/resume` and `/pdf`, then open `/print` and choose **Save as PDF** in the browser's print dialog. Check each page break before sharing.
+Check `/resume` and `/pdf`. To export the PDF, use the **PDF** button on the home page, or open `/print` and choose the browser's **Print** command. In the print dialog choose **Save as PDF**. Check each page break before sharing.
 
 ## Publishing
 
 1. Merge into `develop` to deploy the development site.
 2. Merge `develop` into `uat`. This step deploys nothing.
 3. Open a pull request from `uat` into `main` to plan UAT. Merging it deploys UAT.
-4. Publish a GitHub release on `main` to deploy production.
+4. Finish checking UAT, then publish a GitHub release on `main` to deploy production. Its tag must be `v` and three numbers, such as `v0.8.0`. Any other tag skips production.
 
-For both UAT and production, open **Actions** and approve the **Base** and **App** runs separately. Each saved plan expires after five days.
+UAT and production wait for approval. Open **Actions** and approve each run that starts, **Base** before **App** when both start. A change to the resume alone starts only **App** for UAT. Each saved plan expires after five days.
 
 ## CI/CD & Infra
 
