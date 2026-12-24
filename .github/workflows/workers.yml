@@ -12,12 +12,14 @@ on:
       - ".npmrc"
       - "patches/**"
       - "scripts/cloudflare/**"
+      - "scripts/constants/**"
+      - "tsconfig*.json"
       - "wrk.config.ts"
   push:
     branches: [develop]
     paths: *workers-paths
 
-# Whole runs on develop go one at a time and are never cancelled, so the newest push deploys last.
+# Whole runs on develop go one at a time, and a run that has started is never cancelled.
 # A pull request's newer run cancels its older one.
 concurrency:
   group: workers-${{ github.event_name == 'push' && 'development' || github.ref }}
