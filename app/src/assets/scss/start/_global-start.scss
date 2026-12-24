@@ -21,14 +21,20 @@ a {
 
 .main-wrapper {
   @include body-font;
-  padding-top: 54px;
+  padding-top: $collapsed-nav-height;
   color: $gray-600;
+  .resume-section {
+    scroll-margin-top: $collapsed-nav-height;
+  }
 }
 @media (min-width: 992px) {
   .main-wrapper {
     padding-top: 0;
     // this is echoed in _global-nav @media{#sideNav:width}
     padding-left: $sidebar-base-width;
+    .resume-section {
+      scroll-margin-top: 0;
+    }
   }
 }
 
