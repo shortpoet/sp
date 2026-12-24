@@ -19,7 +19,7 @@ module "s3_object_prod" {
   source = "git@github.com:shortpoet-cloud/tf-aws-website.git//modules/s3_object?ref=v0.1.0"
   bucket = data.terraform_remote_state.s3_bucket_prod.outputs.s3.website_bucket_id
 
-  cache_control    = "max-age=31536000, immutable"
+  cache_control    = "max-age=300"
   base_folder_path = "${path.module}/../../../../../app/build"
   force_destroy    = true
 

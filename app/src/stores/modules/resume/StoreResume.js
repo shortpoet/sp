@@ -82,8 +82,10 @@ export const actions = {
     // }
   },
   async loadHardResume({ commit }) {
-    hardResume.skills = hardResume.skills.reverse();
-    commit(SET_RESUME, hardResume);
+    commit(SET_RESUME, {
+      ...hardResume,
+      skills: [...hardResume.skills].reverse()
+    });
     const hasResume = !!hardResume.title;
     commit(SET_RESUME_LOADED, hasResume);
   }

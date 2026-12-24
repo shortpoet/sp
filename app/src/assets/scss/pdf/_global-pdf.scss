@@ -308,12 +308,14 @@ span.skill {
     line-height: 1.1;          // keep baselines consistent across lines
   }
 
-  // Keep the three-line header (title, company, dates) together
-  #job-position,
-  .pdf-company,
-  .pdf-experience-dates {
-    break-inside: avoid;       // avoid internal page breaks that leave gaps
-    page-break-inside: avoid;
+  .job-heading,
+  .pdf-company {
+    break-after: avoid;
+  }
+
+  .job-heading,
+  .job-bullet {
+    break-inside: avoid;
   }
 
   .pdf-experience-dates {

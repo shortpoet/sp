@@ -13,12 +13,12 @@
 
 ## Discovery Artifacts
 
-### Production Analysis
+### Site build
 
 - Live site: <https://shortpoet.com> (JavaScript SPA, requires client-side rendering)
-- Routes confirmed: `/`, `/resume`, `/pdf`, `/about`, `/articles`
+- Routes: `/`, `/resume`, `/pdf`, `/print`, `/articles`
 - Articles available: `learning-to-unit-test-en`, `learning-to-unit-test-es`
-- Sitemap shows localhost URLs (known issue, requires vite.config.ts fix)
+- The build generates `sitemap.xml` and `robots.txt` for `https://shortpoet.com`.
 
 ### Technical Stack Summary
 

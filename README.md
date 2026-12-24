@@ -17,7 +17,7 @@ Vue 3 + Vite SSG site for a multilingual résumé, PDF export, and a small artic
 ## Project Structure
 
 - `app/`: Frontend app (Vue 3, Vite, vite-ssg).
-  - `app/src/views/`: Main pages (`Landing`, `Start` at `/resume`, `PDF`, `About`, `Articles`).
+  - `app/src/views/`: Main pages (`Landing`, `Start` at `/resume`, `PDF`, `PDFPrint`, `Articles`).
   - `app/src/components/`: Feature components (Landing, Articles, PDF, etc.).
   - `app/locales/`: i18n resources (default `en`).
   - `app/public/`: Static assets. Build output: `app/build/`.
@@ -47,9 +47,36 @@ pnpm type-check  # TS checks
 
 ## Routing & Content
 
-- Routes: `/` (Landing), `/resume` (interactive résumé), `/pdf` (print-friendly), `/about`, `/articles` (redirects to first post).
+- Routes: `/` (Landing), `/resume` (interactive résumé), `/pdf` (preview), `/print` (print or save as PDF), `/articles` (redirects to first post).
 - Articles authored in Markdown with Shiki highlighting; see `app/src/components/Articles/Content`.
 - NProgress and i18n registered via user modules in `app/src/modules/`.
+
+## Updating the resume
+
+Edit `hardResume` in [app/src/assets/resume.js](app/src/assets/resume.js). The translation files in `app/locales/` contain no resume text.
+
+| Section | Key |
+| --- | --- |
+| Name and contact | `name`, `surname`, `address`, `email`, `citizenship`, `flags` |
+| Objective | `aboutMe` |
+| Skills | `skills` (displayed in reverse order) |
+| Languages | `spokenLanguages` |
+| Experience | `experiences[0].jobs` |
+| Education | `educations` |
+| Interests | `interests` |
+| Social links | `socials` |
+
+Use `\\n\\r` in the source to separate objective paragraphs and job bullets. When changing the objective, update the page descriptions in `app/index.html` and `app/src/App.vue` too. Match each skill's `type` to a `skill` in `app/src/assets/icons/icons.js`. Replace `app/src/assets/github_profile_pic.jpg` to change the photo.
+
+Check `/resume` and `/pdf`, then open `/print` and choose **Save as PDF** in the browser's print dialog. Check each page break before sharing.
+
+## Publishing
+
+1. Merge into `develop` to deploy the development site.
+2. Open a pull request from `uat` into `main` to plan UAT. Merging it deploys UAT.
+3. Publish a GitHub release on `main` to deploy production.
+
+For both UAT and production, open **Actions** and approve the **Base** and **App** runs separately. Each saved plan expires after five days.
 
 ## CI/CD & Infra
 
@@ -59,16 +86,12 @@ pnpm type-check  # TS checks
 - Deployment targets: Cloudflare (primary), AWS (secondary) via GitHub Actions.
 - Optional: install pre-commit hooks to lint Terraform and inject docs blocks: `pre-commit install`.
 
-## SEO tip
-
-Sitemap currently emits `http://localhost` links. Set a hostname in `vite.config.ts` (vite-ssg-sitemap) for production, e.g. `generateSitemap({ hostname: 'https://shortpoet.com', outDir: 'build' })`.
-
 ## Troubleshooting
 
 - **pnpm version**: Local development works with pnpm 7+ (tested with 7.27.1), but CI uses pnpm 10.
 - **Test runner**: `pnpm test` uses Vitest by default; legacy Jest config exists but is not the primary runner.
 - **Production site**: Requires JavaScript - site shows message if JS is disabled.
-- **Sitemap URLs**: Production sitemap shows `localhost` URLs due to missing hostname config in `vite.config.ts`.
+- **Sitemap URLs** — The build writes `app/build/sitemap.xml` and `app/build/robots.txt` using the hostname in `app/vite.config.ts`. Check that both use `https://shortpoet.com` and that each route has its own `index.html`.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
