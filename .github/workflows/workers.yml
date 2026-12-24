@@ -1,0 +1,71 @@
+---
+name: Workers
+
+# This workflow's own file is not a trigger: until apps/ exists there is nothing to check or deploy.
+on:
+  pull_request:
+    branches: [develop]
+    paths: &workers-paths
+      - "apps/**"
+      - "package.json"
+      - "bun.lock"
+      - ".npmrc"
+      - "patches/**"
+      - "scripts/cloudflare/**"
+      - "wrk.config.ts"
+  push:
+    branches: [develop]
+    paths: *workers-paths
+
+# Whole runs on develop go one at a time and are never cancelled, so the newest push deploys last.
+# A pull request's newer run cancels its older one.
+concurrency:
+  group: workers-${{ github.event_name == 'push' && 'development' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  DEPLOY_ENV: development
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [sp-api, sp-ui]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.SHORTPOET_PACKAGES_READ_TOKEN }}
+      - run: bun run --cwd "apps/${{ matrix.app }}" typecheck
+      - run: bun run --cwd "apps/${{ matrix.app }}" test
+      - run: bun run --cwd "apps/${{ matrix.app }}" deploy:dry-run
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.SHORTPOET_PACKAGES_READ_TOKEN }}
+      - run: bun run wrk deploy sp-api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_D1_TOKEN }}
+      - run: bun run wrk deploy sp-ui
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_D1_TOKEN }}
