@@ -1,20 +1,18 @@
 <template>
   <div
-    class="landing-nav-container d-flex flex-row justify-content-across mt-3 mt-lg-0 ps-3 p-lg-5 me-lg-0 me-5">
+    class="landing-nav-container d-flex flex-row flex-wrap flex-lg-nowrap gap-3 gap-md-5 mt-3 mt-lg-0 px-3 p-lg-5">
     <button class="bowton landing-button position-relative" @click="showResume">
       Resume
       <div class="resume-tooltip">View resume with PDF download option</div>
     </button>
-    <button
-      class="bowton landing-button position-relative ms-5"
-      @click="openPDF">
+    <button class="bowton landing-button position-relative" @click="openPDF">
       ⬇️ PDF
-      <div class="resume-tooltip">Download PDF version of resume</div>
+      <div class="resume-tooltip pdf-tooltip">Download PDF version of resume</div>
     </button>
     <router-link
       tag="button"
       to="/articles/learning-to-unit-test-en"
-      class="bowton landing-button mx-5">
+      class="bowton landing-button">
       Articles
     </router-link>
     <a tag="button" :href="demoUrl" class="bowton landing-button"> Demos </a>
@@ -74,5 +72,19 @@ export default {
 
 .bowton:hover .resume-tooltip {
   opacity: 1;
+}
+
+/* Below the desktop layout the row starts at the screen edge, so a centred
+   label runs off it. */
+@media (max-width: 991.98px) {
+  .resume-tooltip {
+    left: 0;
+    transform: none;
+  }
+
+  .pdf-tooltip {
+    left: auto;
+    right: 0;
+  }
 }
 </style>

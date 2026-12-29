@@ -14,10 +14,6 @@ const paths = [
     view: 'Start'
   },
   {
-    path: '/about',
-    view: 'About'
-  },
-  {
     path: '/pdf',
     view: 'PDF'
   },

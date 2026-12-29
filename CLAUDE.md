@@ -31,10 +31,10 @@ tflint          # Linting for Terraform
 - **Framework**: Vue 3 + Vite with Static Site Generation (vite-ssg)
 - **Key Features**: Multilingual resume/portfolio, PDF export, articles from Markdown
 - **Build Output**: `app/build/` directory
-- **Main Views**: Landing (`/`), Resume (`/resume`), PDF (`/pdf`), About (`/about`), Articles (`/articles`)
+- **Main Views**: Landing (`/`), Resume (`/resume`), PDF (`/pdf`), Print (`/print`), Articles (`/articles`)
 
 ### Vue Application Structure
-- `app/src/views/`: Main page components (Landing.vue, Start.vue for /resume, PDF.vue, About.vue, Articles.vue)
+- `app/src/views/`: Main page components (Landing.vue, Start.vue for /resume, PDF.vue, PDFPrint.vue, Articles.vue)
 - `app/src/components/`: Feature-specific components organized by domain (Articles/, Landing/, Resume/)
 - `app/src/router/`: Vue Router configuration with automatic route generation via vite-plugin-pages
 - `app/locales/`: i18n YAML files for 18+ languages (default: en)

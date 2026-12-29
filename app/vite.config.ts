@@ -149,10 +149,12 @@ export default defineConfig({
 
   // https://github.com/antfu/vite-ssg
   ssgOptions: {
+    dirStyle: 'nested',
     script: 'async',
     formatting: 'minify',
     onFinished() {
       generateSitemap({
+        hostname: 'https://shortpoet.com',
         outDir: 'build'
       });
     }

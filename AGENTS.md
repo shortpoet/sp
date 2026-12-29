@@ -39,6 +39,6 @@ Infra: use `tflint` and `terraform` inside relevant `.iac/` subdirs. CI handles 
 - Before opening a PR: `pnpm lint`, `pnpm test`, and `pnpm build` should pass locally.
 
 ## Security & Configuration
-- App env files: `app/.env`, `app/.env.uat`, `app/.env.prod`. Never commit secrets.
+- App env files: `app/.env`, `app/.env.uat`, `app/.env.production`. Never commit secrets.
 - Cloudflare/AWS credentials flow via GitHub Actions secrets; for local infra work, follow `README.md` (e.g., `aws_assume_role`).
 

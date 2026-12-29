@@ -21,7 +21,7 @@ Eso puede sonar como un pedazo de ciberanzuelo, pero la euforia es real, damas y
 
 Tan pronto como me despidieron de Boeing tras el golpe del coronavirus, me dispuse a mejorar mi pagina de curriculum vitae y mi presencia en la red. Ha sido un gran viaje de descubrimiento, tanto de uno mismo como del código. Ese código comenzó como un [diseño simple](https://codeburst.io/how-i-created-seo-friendly-portfolio-cv-website-and-hosted-it-on-github-d5c4da43cf2f). Como los desarrolladores suelen hacer, se añadieron [características](https://dev.to/amruthpillai/ever-dreamed-of-a-free-and-open-source-resume-builder-that-doesn-t-store-your-data-meet-reactive-resume-1dpl) e incluso elementos de diseño encontrados al mirar los [documentos](https://html2canvas.hertzen.com/) tecnicos de dichas características.
 
-Eventualmente fue alojado en Azure. Para mantenerme dentro de los límites de mi presupuesto (¡el alojamiento es caro!), tuve que ser creativo para poder tener tanto entornos de [prueba](https://https://shortpoet-test.azurewebsites.net/) como de [producción](https://shortpoet.azurewebsites.net/), así como [mi URL](https://shortpoet.com) que en realidad está alojada en páginas GitHub y simplemente apunta al la terminal de la API de datos servida por la aplicación en Azure.
+Eventualmente fue alojado en Azure. Para mantenerme dentro de los límites de mi presupuesto (¡el alojamiento es caro!), tuve que ser creativo para poder tener tanto entornos de prueba como de [producción](https://shortpoet.azurewebsites.net/), así como [mi URL](/) que en realidad está alojada en páginas GitHub y simplemente apunta al la terminal de la API de datos servida por la aplicación en Azure.
 
 Cientos de [commit](https://github.com/shortpoet/Shortpoet/commits/dev) después, entrada en vivo.  Una simple aplicación, pero con muchos puntos de posible fracaso, y yo sólo había experimentado unos pocos. Entra las fase del testing unitario. Finalmente empecé a entender las cosas después de arremangarme y escribir algunas de mis primeras funciones de fabrica de pruebas de unidades.
 
@@ -96,17 +96,17 @@ La mayoría podría hervir un huevo. El día que te aburras y decidas sacar el c
 
 Una anécdota - en una versión de mis métodos, el código que causaba que el navegador se colgara se debía a que no se había detectado una diferencia en las extensiones de los archivos.  Lógicamente, el PNG estaba ocupando mucho más espacio que el JPEG y, por tanto, el colgado. Me habia imaginado que se debía a las dependencias, o tal vez a una mala configuración por mi parte.  No. Sólo una extensión de archivo. Bueno, en el futuro, ese test me mantendrá cuerdo.
 
-Para el yo del [futuro](https://www.shortpoet.com) (¡porque por fin esto parece un post sólido!)...
+Para el yo del [futuro](/) (¡porque por fin esto parece un post sólido!)...
 
 Esa extensión de archivo es una gran oportunidad para practicar lo que se conoce como [TDD](https://es.wikipedia.org/wiki/Desarrollo_guiado_por_pruebas) o el desarrollo guiado por pruebas.  Básicamente, uno escribiría un test que comprobaría un método permitiendo a la API cambiar entre las extensiones de archivo - ¡que tan característica! Y la forma en que eso funcionará (¡futuro Carlos!) es que se escribirá el caso de prueba que debe pasar (el huevo hierve a temperatura perfecta) y luego se escribirá el código que asegure esa acción (la prueba pasa - un huevo perfecto).
 
-Así que en conclusión, aprende a cocinar un huevo correctamente, ama tus pruebas de unidad, y en el proceso encuentra tu [voz](https://www.shortpoet.com/articles).
+Así que en conclusión, aprende a cocinar un huevo correctamente, ama tus pruebas de unidad, y en el proceso encuentra tu [voz](/articles).
 
 ---
 
 Publicado orignalmente en:
-https://www.shortpoet.com/articles/learning-to-unit-test-es
+[shortpoet.com/articles/learning-to-unit-test-es](/articles/learning-to-unit-test-es)
 
 ---
 
-[Traducción al inglés](https://www.shortpoet.com/articles/learning-to-unit-test-ene)
+[Traducción al inglés](/articles/learning-to-unit-test-en)

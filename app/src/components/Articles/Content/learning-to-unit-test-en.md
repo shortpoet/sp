@@ -23,7 +23,7 @@ That might sounds like a whole load of click-chum, but the elation is real ladie
 
 As soon as I got laid off from Boeing when Coronavirus hit, I set out to improve my resume site and online presence.  It has been quite a journey of discovery, both of self and code. That code started as a [simple design](https://codeburst.io/how-i-created-seo-friendly-portfolio-cv-website-and-hosted-it-on-github-d5c4da43cf2f). As developers are wont to do, [features](https://dev.to/amruthpillai/ever-dreamed-of-a-free-and-open-source-resume-builder-that-doesn-t-store-your-data-meet-reactive-resume-1dpl) were added and even design elements found from looking at the [docs](https://html2canvas.hertzen.com/) of said features.
 
-Eventually it was hosted on Azure. In order to stick within the limits of my budget (hosting is expensive!), I had to be creative in order to able to have both [testing](https://https://shortpoet-test.azurewebsites.net/) and [production](https://shortpoet.azurewebsites.net/) environments, as well as [my URL](https://shortpoet.com) which is actually hosted on GitHub pages and simply points to the data API endpoint served up by the azure app.
+Eventually it was hosted on Azure. In order to stick within the limits of my budget (hosting is expensive!), I had to be creative in order to able to have both testing and [production](https://shortpoet.azurewebsites.net/) environments, as well as [my URL](/) which is actually hosted on GitHub pages and simply points to the data API endpoint served up by the azure app.
 
 Hundreds of [commits](https://github.com/shortpoet/Shortpoet/commits/dev) later, it was live.  A simple app, yet many points of possible failure, and I had only experienced a few. So enter testing. I finally started to get a grasp on things after rolling up my sleeves and writing some of my very first unit test factory functions.
 
@@ -100,17 +100,17 @@ One anecdote - in one version of my methods, code that was causing the browser t
 
 ---
 
-For the [future](https://www.shortpoet.com) (because this is finally looking like a solid post!)...
+For the [future](/) (because this is finally looking like a solid post!)...
 
 That file extension is a great opportunity to practice what is known as [TDD](https://en.wikipedia.org/wiki/Test-driven_development) or test driven development.  Basically, one would write a test that would check a method enabling the API to switch between file extensions - such feature! And the way that will work (future Carlos!) is that you will write the test case that should pass (egg boils at perfect temperature) and then write that code that ensures that action (the test passes - a perfect egg).
 
-So in conclusion, learn to cook an egg properly, love your unit tests, and in the process find your [voice](https://www.shortpoet.com/articles).
+So in conclusion, learn to cook an egg properly, love your unit tests, and in the process find your [voice](/articles).
 
 ---
 
 Originally published at:
-https://www.shortpoet.com/articles/learning-to-unit-test-en
+[shortpoet.com/articles/learning-to-unit-test-en](/articles/learning-to-unit-test-en)
 
 ---
 
-[Spanish translation](https://www.shortpoet.com/articles/learning-to-unit-test-es)
+[Spanish translation](/articles/learning-to-unit-test-es)

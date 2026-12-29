@@ -107,7 +107,8 @@ export default {
   #pdf-print-container {
     width: 100%;
     margin: 0;
-    padding: 0.5in; // Add padding to content instead of page margin
+    padding: 0.5in;
+    box-decoration-break: clone;
   }
   
   
@@ -118,7 +119,6 @@ export default {
   
   // Prevent page breaks inside elements
   h1, h2, h3, h4, h5, h6,
-  .experience-item,
   .education-item,
   .skill-group {
     break-inside: avoid;

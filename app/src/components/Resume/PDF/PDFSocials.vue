@@ -2,15 +2,13 @@
   <section class="" id="pdf-socials">
     <ul class="list-inline list-social-icons mb-0 mt-0 me-lg-2">
       <li class="social-item-pdf" v-for="(social, i) in socialsComputed" :key="i">
-        <a :href="social.url" style="padding: 0.25rem">
+        <a :href="linkAddress(social)" style="padding: 0.25rem">
           <span :style="iconStyleObject" class="social-icon-layer fa-stack fa-lg">
             <i class="fa fa-circle fa-stack-2x"></i>
             <!-- <i :class="'fa fa-' + social.social + ' fa-stack-1x fa-inverse'"></i> -->
             <i :class="'social-icon ' + social.icon + ' fa-stack-1x fa-inverse'"></i>
           </span>
-          <span style="font-family: 'Open Sans'; font-size: .55rem" v-if="!social.social.includes('website')"
-            :class="urlClass">{{ social.url }}</span>
-          <span style="font-family: 'Open Sans'; font-size: .55rem" v-else :class="urlClass">https://shortpoet.com</span>
+          <span style="font-family: 'Open Sans'; font-size: .55rem" :class="urlClass">{{ social.url }}</span>
         </a>
       </li>
     </ul>
@@ -57,7 +55,8 @@ export default {
         {
           social: 'website',
           icon: 'fa fa-home',
-          url: '/',
+          url: 'https://shortpoet.com',
+          previewUrl: '/',
           transform: 'shrink-6 right-2.5'
         }
       ]
@@ -105,6 +104,10 @@ export default {
     }
   },
   methods: {
+    linkAddress(social) {
+      if (this.renderPDF) return social.url
+      return social.previewUrl ?? social.url
+    }
   }
 }
 </script>

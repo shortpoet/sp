@@ -1,6 +1,5 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" @click="collapse($event)">
-    <!-- $event apparently helps make sure jest sees the event -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" @click="closeMenuOnLinkClick">
     <a class="navbar-brand js-scroll-trigger" href="#about">
       <span class="d-block d-lg-none">Resume</span>
       <span id="pic" class="d-none d-lg-block">
@@ -11,7 +10,7 @@
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <div ref="menu" class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav">
         <li class="nav-item">
           <a class="nav-link js-scroll-trigger" href="#about">About</a>
@@ -43,22 +42,13 @@ export default {
   data() {
     return {
       pic: pic,
-      isCollapse: false,
     };
   },
   methods: {
-    collapse() {
-      // console.log("collapse is called");
-      // Closes responsive menu when a scroll trigger link is clicked
-      // moving this here to be able to test
-      // added local boolean that creates coverage
-      // also makes it so the
-      console.log("collapse is called");
-      console.log(this)
-      console.log(this.jquery)
-      console.log(this.jquery(".navbar-collapse"))
-      this.jquery(".navbar-collapse").collapse("hide");
-      this.isCollapse = true;
+    closeMenuOnLinkClick(event) {
+      if (!event.target.closest("a")) return;
+      // Bootstrap creates the instance the first time the toggler opens the menu
+      this.bootstrap.Collapse.getInstance(this.$refs.menu)?.hide();
     },
     /* istanbul ignore next */
     revertPic() {
