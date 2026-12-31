@@ -7,51 +7,57 @@ env="${2:-dev}"
 
 [[ "$*" == *--help* ]] && {
   echo "Usage: $0 [provider] [env]"
-  echo "  provider: aws, gcp, azure"
-  echo "  env: dev, prod"
+  echo "  provider: aws"
+  echo "  env: dev, uat, prod"
   exit 0
 }
 
-active_dir=$(pwd)
-script_dir=$(dirname "$0")
-repo_root=$(git rev-parse --show-toplevel)
-
-. "$script_dir/aws_assume_role.sh"
-
-aws_profile='terraform-admin'
-
 [[ "$provider" != "aws" ]] && {
-  echo "Only AWS is supported at this time"
+  echo "Only AWS is supported at this time" >&2
   exit 1
 }
 
+case "$env" in
+  dev) build_mode='development' ;;
+  uat) build_mode='uat' ;;
+  prod) build_mode='production' ;;
+  *)
+    echo "Unknown environment: $env (use dev, uat or prod)" >&2
+    exit 1
+    ;;
+esac
+
+repo_root=$(git rev-parse --show-toplevel)
+aws_profile='terraform-admin'
+
 login_aws() {
-    echo "Provider credentials not found -> assuming role"
-    aws_assume_role
+  echo "AWS session not usable -> signing in"
+  aws sso login --sso-session shortpoet
 }
 
 provider_credentials_check() {
   CLOUDFLARE_API_TOKEN=$(pass Cloud/cloudflare/Terraform_Token)
   export CLOUDFLARE_API_TOKEN
-  if [[ "$provider" == "aws" ]]; then
-    aws sts get-caller-identity --profile "$aws_profile" >/dev/null || login_aws
-  fi
+  aws sts get-caller-identity --profile "$aws_profile" >/dev/null || login_aws
 }
+
+apply_root() (
+  cd "$1" &&
+    terraform init &&
+    terraform apply
+)
+
+build_app() (
+  cd "$repo_root/app" &&
+    pnpm install --frozen-lockfile &&
+    pnpm run build-ci --mode "$build_mode"
+)
 
 provider_credentials_check
 
 echo "Deploying to $provider/$env"
 
-cd "$repo_root/.iac/$provider/envs/$env/infra"
-terraform init
-terraform apply
-site_domain=$(terraform output -raw site_domain)
-website_bucket_id=$(terraform output -json s3 | jq -r .website_bucket_id)
-cd "$repo_root/app"
-npm run build
-
-if [[ "$provider" == "aws" ]]; then
-  aws s3 cp --recursive --acl public-read --profile "$aws_profile" ./dist "s3://$website_bucket_id"
-fi
-
-cd "$active_dir"
+apply_root "$repo_root/.iac/infra_base/$provider/envs/$env"
+# The App root uploads app/build, so the build must finish before its plan.
+build_app
+apply_root "$repo_root/.iac/infra_app/$provider/envs/$env"
