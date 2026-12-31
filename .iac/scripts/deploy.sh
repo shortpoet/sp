@@ -98,7 +98,7 @@ build_app() (
     npx --yes "$pnpm_spec" run build-ci --mode "$build_mode"
 )
 
-require_commands aws git jq npx pass terraform
+require_commands awk aws cat git jq mktemp npx pass rm terraform
 
 repo_root=$(git rev-parse --show-toplevel)
 pnpm_spec=$(jq -er .packageManager "$repo_root/app/package.json") ||
