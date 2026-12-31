@@ -39,7 +39,7 @@ export default {
       #`
     const imageAlt = `A screenshot of the landing page for Carlos Soriano's Resume and Blog.`
     const imageType = 'image/png'
-    const twitterHandle = '@shortpoet8'
+    const twitterHandle = '@shortpoet3'
 
     let url, image
     if (typeof window !== 'undefined' && window.location !== undefined) {
