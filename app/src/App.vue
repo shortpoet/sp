@@ -23,7 +23,7 @@ export default {
     const title = 'Carlos Soriano'
     const author = 'Carlos Soriano'
     const description = `#
-      Carlos Soriano's Resume and Blog. Through living, studying and, working internationally, I have developed an expertise
+      Carlos Soriano's Resume and Blog. Through living, studying, and working internationally, I have developed an expertise
       in language and culture. Considering where spoken languages intersect with data got me interested in programming.
       Software engineering is translating business requirements into solutions.
       I apply my advanced tech skills to analyses that consider where culture and computation converge. This, combined with my fluency
@@ -39,7 +39,7 @@ export default {
       #`
     const imageAlt = `A screenshot of the landing page for Carlos Soriano's Resume and Blog.`
     const imageType = 'image/png'
-    const twitterHandle = '@shortpoet8'
+    const twitterHandle = '@shortpoet3'
 
     let url, image
     if (typeof window !== 'undefined' && window.location !== undefined) {
